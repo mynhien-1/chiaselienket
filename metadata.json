@@ -1,0 +1,6 @@
+{
+  "name": "AI Hiểu Giáo Viên",
+  "description": "Nền tảng AI hỗ trợ toàn diện công tác dạy học và công tác chuyên môn dành cho giáo viên Tiểu học Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

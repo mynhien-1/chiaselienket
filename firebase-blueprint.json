@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information for teachers or admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "school": { "type": "string" },
+        "grade": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "leader", "viewer", "admin"] },
+        "year": { "type": "string" },
+        "books": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["name", "school", "grade", "role", "year", "books"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "A planning or knowledge document (e.g., lesson plans, exams, meeting minutes).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "content": { "type": "string" },
+        "grade": { "type": "string" },
+        "book": { "type": "string" },
+        "subject": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "versions": { "type": "array" },
+        "isFavorite": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "fileSize": { "type": "string" },
+        "fileType": { "type": "string" }
+      },
+      "required": ["id", "title", "type", "content", "grade", "book", "subject", "createdAt", "updatedAt"]
+    },
+    "Prompt": {
+      "title": "Prompt",
+      "description": "A reusable AI assistant prompt.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string" },
+        "description": { "type": "string" },
+        "isFavorite": { "type": "boolean" }
+      },
+      "required": ["id", "title", "category", "content", "description"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "A calendar event, reminder, or deadline.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "title", "date", "type"]
+    }
+  },
+  "firestore": {
+    "profiles": {
+      "schema": "UserProfile",
+      "description": "Collection of user profile entries."
+    },
+    "documents": {
+      "schema": "Document",
+      "description": "Collection of lesson plans, exams, reports, and knowledge base documents."
+    },
+    "prompts": {
+      "schema": "Prompt",
+      "description": "Collection of customizable AI prompting templates."
+    },
+    "calendar": {
+      "schema": "CalendarEvent",
+      "description": "Collection of lesson-planning calendar events and reminders."
+    }
+  }
+}
